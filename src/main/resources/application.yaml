@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: spring-ai-rag-demo
+  server:
+    port: 9292
+  ai:
+    #openai:
+    #api-key: ${OPENAI_API_KEY}
+    ollama:
+      base-url: http://localhost:11434/
+      chat:
+        options:
+          model: llama3
+      embedding:
+        options:
+          model: mxbai-embed-large
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        host: localhost
+        port: 6334
+        collection-name: ragSting
+    docker:
+      compose:
+        stop:
+          command: DOWN
+  logging:
+        level:
+          org:
+            springframework:
+              ai:
+                chat:
+                  client:
+                    advisor: DEBUG
+
